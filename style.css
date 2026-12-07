@@ -3241,3 +3241,219 @@ ul { list-style: none; }
 
     html { font-size: 20px; }
 }
+
+/* ====================== CONTACT FORM (footer) ====================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+}
+
+.contact-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    overflow: hidden;
+    isolation: isolate;
+    transition: border-color var(--t-med) ease, box-shadow var(--t-med) ease;
+}
+
+.contact-form::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -25%;
+    width: 70%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(255,107,53,0.18) 0%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.contact-form:focus-within {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-glow);
+}
+
+.cf-head { display: flex; flex-direction: column; gap: 0.2rem; }
+
+.cf-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.cf-sub { font-size: 0.88rem; color: var(--text-dim); }
+
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* floating-label fields */
+.cf-float { position: relative; min-width: 0; }
+
+.cf-float input,
+.cf-float textarea {
+    width: 100%;
+    padding: 1.3rem 1rem 0.45rem;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color var(--t-med) var(--ease), background var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
+}
+
+.cf-float textarea { resize: vertical; min-height: 5.5rem; }
+
+.cf-float label {
+    position: absolute;
+    left: 1rem;
+    top: 0.95rem;
+    max-width: calc(100% - 2rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform var(--t-med) var(--ease), color var(--t-med) ease;
+}
+
+.cf-float input:focus + label,
+.cf-float input:not(:placeholder-shown) + label,
+.cf-float textarea:focus + label,
+.cf-float textarea:not(:placeholder-shown) + label {
+    transform: translateY(-0.6rem) scale(0.78);
+}
+
+.cf-float input:focus + label,
+.cf-float textarea:focus + label { color: var(--accent); }
+
+.cf-float input:focus,
+.cf-float textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.055);
+    box-shadow: 0 0 0 4px var(--accent-dim);
+}
+
+.cf-float input:user-invalid,
+.cf-float textarea:user-invalid { border-color: #ff5d5d; }
+
+/* pill choices — same language as the project filter pills */
+.cf-group { border: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+
+.cf-group legend {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    padding: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-dim);
+}
+
+.cf-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.cf-chip { position: relative; cursor: pointer; }
+
+.cf-chip input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.cf-chip span {
+    position: relative;
+    display: inline-block;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--r-full);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    overflow: hidden;
+    isolation: isolate;
+    transition: color var(--t-med) var(--ease), border-color var(--t-med) var(--ease), transform var(--t-fast) ease;
+}
+
+.cf-chip span::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--grad-accent);
+    opacity: 0;
+    transition: opacity var(--t-med) ease;
+    z-index: -1;
+}
+
+.cf-chip:hover span { border-color: var(--accent-border); color: var(--text); }
+.cf-chip input:checked + span { color: #fff; border-color: transparent; }
+.cf-chip input:checked + span::before { opacity: 1; }
+.cf-chip input:active + span { transform: scale(0.96); }
+.cf-chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.cf-foot { display: flex; align-items: center; gap: 1rem 1.25rem; flex-wrap: wrap; }
+
+.cf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.3rem 0.3rem 0.3rem 1.4rem;
+    border: 0;
+    border-radius: var(--r-full);
+    background: var(--grad-accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) ease, opacity var(--t-fast) ease;
+}
+
+.cf-btn-icon {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.22);
+    transition: transform var(--t-med) var(--ease);
+}
+
+.cf-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255, 107, 53, 0.35); }
+.cf-btn:hover:not(:disabled) .cf-btn-icon { transform: translateX(3px) rotate(-45deg); }
+.cf-btn:disabled { opacity: 0.6; cursor: progress; }
+.cf-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.cf-status { flex: 1 1 14rem; font-size: 0.85rem; line-height: 1.5; }
+.cf-status:empty { display: none; }
+.cf-status.success { color: #6fdc9a; }
+.cf-status.error { color: #ff8a8a; }
+
+@media (max-width: 960px) {
+    .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+    .cf-row { grid-template-columns: minmax(0, 1fr); }
+    .cf-btn { width: 100%; justify-content: space-between; }
+}
+
+.cf-turnstile:empty { display: none; }
+.cf-turnstile { min-height: 0; }

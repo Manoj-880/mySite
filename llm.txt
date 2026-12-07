@@ -25,6 +25,7 @@ Email: manoj.inamanamelluri123@gmail.com
 - [SecureUSDT](https://www.craftbymanoj.in/projects/secureusdt.html): USDT (TRC-20) investment platform. Live at https://www.secureusdt.com
 - [S&M Scholarly](https://www.craftbymanoj.in/projects/sm-scholarly.html): EdTech suite for schools — CMS, analytics, and parent portal. Live at https://www.smscholarly.com/
 - [SOLVÉ](https://www.craftbymanoj.in/projects/solve.html): Self-initiated concept — brand identity and packaging for a fictional botanical skincare brand, designed in Affinity. Not a client project
+- [Digital Build](https://www.craftbymanoj.in/projects/digital-build.html): Company website for a Hyderabad BIM services firm, built in React with Vite and deployed on Netlify. Live at https://digitalbuildapp.netlify.app/
 
 ## Profiles
 

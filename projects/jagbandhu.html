@@ -137,7 +137,7 @@
 
     <!-- ====================== FOOTER ====================== -->
     <footer class="contact" id="contact">
-        <div class="container">
+        <div class="container contact-grid">
             <div class="contact-inner">
                 <p class="contact-eyebrow">Get in touch</p>
                 <h2 class="contact-title">Let's work<br><em>together.</em></h2>
@@ -155,10 +155,38 @@
                     <p class="contact-copy">© <span id="year">2026</span> Manoj Inamanamelluri. Designed &amp; Built with ♥</p>
                 </div>
             </div>
+            <form class="contact-form" id="contact-form" novalidate>
+                    <div class="cf-head">
+                        <h3 class="cf-title">Start a project</h3>
+                        <p class="cf-sub">I reply within 1–2 business days.</p>
+                    </div>
+                    <div class="cf-row">
+                        <div class="cf-float"><input type="text" id="cf-name" name="name" placeholder=" " autocomplete="name" maxlength="100" required><label for="cf-name">Name</label></div>
+                        <div class="cf-float"><input type="email" id="cf-email" name="email" placeholder=" " autocomplete="email" maxlength="150" required><label for="cf-email">Email</label></div>
+                    </div>
+                    <fieldset class="cf-group">
+                        <legend>I'm interested in</legend>
+                        <div class="cf-chips">
+                            <label class="cf-chip"><input type="radio" name="service" value="Web app"><span>Web app</span></label>
+                            <label class="cf-chip"><input type="radio" name="service" value="Mobile app"><span>Mobile app</span></label>
+                            <label class="cf-chip"><input type="radio" name="service" value="UI/UX"><span>UI/UX</span></label>
+                            <label class="cf-chip"><input type="radio" name="service" value="Branding"><span>Branding</span></label>
+                            <label class="cf-chip"><input type="radio" name="service" value="Other"><span>Other</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="cf-float"><textarea id="cf-message" name="message" rows="3" placeholder=" " maxlength="3000" required></textarea><label for="cf-message">Tell me about your project</label></div>
+                    <div class="cf-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                    <div class="cf-turnstile" id="cf-turnstile"></div>
+                    <div class="cf-foot">
+                        <button type="submit" class="cf-btn"><span class="cf-btn-label">Send message</span><span class="cf-btn-icon"><i class="fas fa-arrow-right" aria-hidden="true"></i></span></button>
+                        <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
         </div>
     </footer>
 
     <script src="../motion.js"></script>
     <script src="../project-static.js"></script>
+    <script src="../contact-form.js"></script>
 </body>
 </html>

@@ -197,5 +197,31 @@ window.PROJECTS = [
             'Packaging: the identity applied to an amber glass dropper bottle for a Daily Refresh Balancing Serum.'
         ],
         links: []
+    },
+    {
+        slug: 'digital-build',
+        image: 'assets/projects/digitalbuild.webp',
+        imageAlt: 'Digital Build – BIM+ logo',
+        title: 'Digital Build',
+        description: 'Marketing website for a Hyderabad BIM services company: 30 services in 7 groups, 14 market-sector pages, careers with job pages, and an enquiry form. Built in React.',
+        link: 'https://digitalbuildapp.netlify.app/',
+        repo: '',
+        category: 'web',
+        year: '2026',
+        timeline: 'Jun 2026 – Dec 2026',
+        role: 'Design + Front-End',
+        company: 'Digital Build (DB-BIM+ Pvt Ltd)',
+        tech: ['React', 'Vite', 'React Router', 'JavaScript', 'CSS', 'Netlify'],
+        overview: 'Digital Build is a Hyderabad-based BIM and engineering-support company that serves architects, engineers and contractors. I built its company website as a React single-page app, working from content and layouts supplied by the client. It covers the full service catalogue, the sectors they serve, careers, and a way to send an enquiry, and it is deployed on Netlify.',
+        contributions: [
+            'Built the site with React 19, Vite and React Router: about 20 routes, a shared layout, and a mobile menu with a close button. All styling is hand-written CSS, with no UI framework.',
+            'Turned the client\'s content document into data-driven pages: 30 services in 7 groups, 14 Markets We Serve pages, a Scan-to-BIM landing page with FAQs, and a Careers page with an individual page for each opening. The data files are shaped so they can later come from a server.',
+            'Created an enquiry form with field validation and accessible error messages, shown only on the Home and Contact pages. It posts to an enquiry endpoint when one is configured and otherwise opens the visitor\'s email app with the message pre-filled.',
+            'Handled SEO and performance: per-page titles, descriptions and canonical URLs, JSON-LD structured data, a sitemap and robots.txt, responsive WebP images at several widths, and public-domain/CC0 photos with their sources recorded.',
+            'Set up the Netlify deployment, including a single-page-app redirect so deep links work.'
+        ],
+        links: [
+            { label: 'digitalbuildapp.netlify.app', url: 'https://digitalbuildapp.netlify.app/', icon: 'fa-arrow-up-right-from-square' }
+        ]
     }
 ];
